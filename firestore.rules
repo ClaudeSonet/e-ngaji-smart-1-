@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+      allow read: if request.auth != null && 
+                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Quran collection (public read, admin write)
+    match /quran/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && 
+                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Submissions (user-specific + teacher access)
+    match /submissions/{submissionId} {
+      allow read, write: if request.auth.uid == resource.data.userId;
+      allow read: if request.auth != null && 
+                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['teacher', 'admin'];
+      allow write: if request.auth != null && 
+                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Teacher classes
+    match /classes/{classId} {
+      allow read: if request.auth != null && 
+                     (request.auth.uid == resource.data.teacherId || 
+                      resource.data.studentIds.contains(request.auth.uid));
+      allow write: if request.auth != null && 
+                      request.auth.uid == resource.data.teacherId;
+    }
+
+    // Parent consents
+    match /parentalConsents/{consentId} {
+      allow read: if request.auth.uid == resource.data.childId || 
+                     request.auth.uid == resource.data.parentId;
+      allow create: if request.auth.uid == resource.data.childId;
+    }
+  }
+}

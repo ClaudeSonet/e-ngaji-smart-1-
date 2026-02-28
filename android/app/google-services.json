@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "41723394817",
+    "project_id": "e-ngaji-smart",
+    "storage_bucket": "e-ngaji-smart.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:41723394817:android:48e0e089e330e29a41f900",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZ7RUjoptTPHpUtVFzq4fBUUGLnKxHW-w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

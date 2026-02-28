@@ -1,0 +1,51 @@
+{
+	"flutter": {
+		"platforms": {
+			"android": {
+				"default": {
+					"projectId": "e-ngaji-smart",
+					"appId": "1:41723394817:android:48e0e089e330e29a41f900",
+					"fileOutput": "android/app/google-services.json"
+				}
+			},
+			"dart": {
+				"lib/firebase_options.dart": {
+					"projectId": "e-ngaji-smart",
+					"configurations": {
+						"android": "1:41723394817:android:48e0e089e330e29a41f900",
+						"ios": "1:41723394817:ios:4821bebeaa8bc30441f900",
+						"macos": "1:41723394817:ios:4821bebeaa8bc30441f900",
+						"web": "1:41723394817:web:43a0d5ecdbafe1ec41f900",
+						"windows": "1:41723394817:web:c908bc0e4a36c58941f900"
+					}
+				}
+			}
+		}
+	},
+	"firestore": {
+		"rules": "firestore.rules",
+		"indexes": "firestore.indexes.json"
+	},
+	"storage": {
+		"rules": "storage.rules"
+	},
+	"functions": [
+		{
+			"source": "functions",
+			"codebase": "default",
+			"ignore": [
+				"node_modules",
+				".git",
+				"firebase-debug.log",
+				"firebase-functions.log"
+			]
+		}
+	],
+	"emulators": {
+		"auth": { "port": 9099 },
+		"firestore": { "port": 8080 },
+		"functions": { "port": 5001 },
+		"storage": { "port": 9199 },
+		"ui": { "enabled": true, "port": 4000 }
+	}
+}
